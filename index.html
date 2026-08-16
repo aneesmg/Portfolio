@@ -404,15 +404,32 @@
   .channel .ch-label{font-family:var(--ff-mono); font-size:10px; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-faint);}
   .channel .ch-value{font-size:14px; color:var(--text); word-break:break-word;}
   .channel .ch-value.mono{font-family:var(--ff-mono); font-size:13px;}
+  .channel .ch-hint{font-family:var(--ff-mono); font-size:10px; color:var(--brass); margin-top:2px;}
 
-  .toast{
-    position:fixed; left:50%; bottom:32px; transform:translate(-50%,20px);
-    background:var(--panel); color:var(--text); border:1px solid var(--border);
-    padding:12px 20px; border-radius:10px; font-family:var(--ff-mono); font-size:13px;
-    box-shadow:0 10px 30px rgba(0,0,0,0.35); opacity:0; pointer-events:none;
-    transition:opacity 0.25s ease, transform 0.25s ease; z-index:999;
+  .contact-form{
+    margin-top:40px; padding-top:36px; border-top:1px solid var(--border);
+    display:flex; flex-direction:column; gap:18px; max-width:620px;
   }
-  .toast.show{opacity:1; transform:translate(-50%,0);}
+  .contact-form h3{
+    font-family:var(--ff-display); font-weight:700; font-size:22px; letter-spacing:-0.01em;
+  }
+  .contact-form .form-row{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  .contact-form label{
+    display:flex; flex-direction:column; gap:8px;
+    font-family:var(--ff-mono); font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-faint);
+  }
+  .contact-form input, .contact-form textarea{
+    font-family:var(--ff-mono); font-size:14px; color:var(--text);
+    background:var(--bg); border:1px solid var(--border); border-radius:10px;
+    padding:12px 14px; outline:none; transition:border-color 0.2s ease;
+    resize:vertical;
+  }
+  .contact-form input:focus, .contact-form textarea:focus{border-color:var(--brass);}
+  .contact-form .form-actions{display:flex; align-items:center; gap:18px; flex-wrap:wrap;}
+  .contact-form .form-status{font-family:var(--ff-mono); font-size:12px; color:var(--text-dim); margin:0;}
+  @media (max-width: 640px){
+    .contact-form .form-row{grid-template-columns:1fr;}
+  }
 
   footer{padding:34px 0;}
   .footer-inner{
@@ -916,10 +933,11 @@
       </div>
 
       <div class="channels">
-        <a class="channel" id="emailChannel" href="mailto:aneesmg431@gmail.com">
+        <a class="channel" id="emailChannel" href="#contactForm">
           <svg viewBox="0 0 24 24"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13Zm2.2.5 7.8 6.1L19.8 6H4.2ZM20 8.1l-7.4 5.8a1 1 0 0 1-1.2 0L4 8.1V18h16V8.1Z"/></svg>
           <span class="ch-label">Email</span>
           <span class="ch-value mono">aneesmg431@gmail.com</span>
+          <span class="ch-hint">Click to send a message ↘</span>
         </a>
         <a class="channel" href="https://wa.me/923157191036" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24"><path d="M12.04 0C5.4 0 0 5.4 0 12.04c0 2.12.56 4.19 1.62 6.02L0 24l6.1-1.6a11.96 11.96 0 0 0 5.94 1.56h.01c6.64 0 12.04-5.4 12.04-12.04C24.09 5.4 18.68 0 12.04 0Zm7.02 17.02c-.29.83-1.7 1.6-2.34 1.66-.6.06-1.35.32-4.53-.97-3.83-1.55-6.28-5.43-6.47-5.68-.19-.25-1.55-2.06-1.55-3.93 0-1.87.98-2.79 1.33-3.17.35-.38.76-.47 1.02-.47.25 0 .51 0 .73.01.23.01.55-.09.86.66.32.77 1.09 2.66 1.19 2.85.1.19.16.42.03.67-.13.25-.2.4-.39.62-.19.22-.4.49-.57.66-.19.19-.39.4-.17.78.22.38.98 1.62 2.1 2.62 1.45 1.29 2.66 1.7 3.05 1.88.38.19.6.16.83-.09.22-.25.95-1.1 1.2-1.48.25-.38.51-.32.85-.19.35.13 2.2 1.04 2.58 1.23.38.19.63.28.72.44.1.16.1.9-.19 1.73Z"/></svg>
@@ -937,6 +955,25 @@
           <span class="ch-value">Muhammad Anees</span>
         </a>
       </div>
+
+      <form id="contactForm" class="contact-form" action="https://formspree.io/f/your_form_id" method="POST">
+        <h3>Send me a message</h3>
+        <div class="form-row">
+          <label>Name
+            <input type="text" name="name" required placeholder="Your name">
+          </label>
+          <label>Email
+            <input type="email" name="email" required placeholder="you@email.com">
+          </label>
+        </div>
+        <label>Message
+          <textarea name="message" rows="4" required placeholder="Tell me about your build, timeline, or idea…"></textarea>
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Send message</button>
+          <p class="form-status" id="formStatus" role="status"></p>
+        </div>
+      </form>
     </div>
   </div>
 </section>
@@ -971,25 +1008,47 @@
   }, { threshold: 0.15 });
   revealEls.forEach(el => io.observe(el));
 
-  // email channel: open mail client (if configured) and copy address as fallback
+  // email channel: scroll to the message form
   const emailChannel = document.getElementById('emailChannel');
-  const toast = document.createElement('div');
-  toast.className = 'toast';
-  document.body.appendChild(toast);
-  let toastTimer;
-  function showToast(msg){
-    toast.textContent = msg;
-    toast.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+  const contactForm = document.getElementById('contactForm');
+  if (emailChannel && contactForm) {
+    emailChannel.addEventListener('click', (e) => {
+      e.preventDefault();
+      contactForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => contactForm.querySelector('input[name="name"]').focus(), 500);
+    });
   }
-  if (emailChannel) {
-    const email = emailChannel.getAttribute('href').replace('mailto:', '');
-    emailChannel.addEventListener('click', () => {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email)
-          .then(() => showToast('Email copied: ' + email))
-          .catch(() => {});
+
+  // contact form submission via Formspree
+  const formStatus = document.getElementById('formStatus');
+  if (contactForm && formStatus) {
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const isPlaceholder = contactForm.action.includes('your_form_id');
+      if (isPlaceholder) {
+        formStatus.style.color = 'var(--text-dim)';
+        formStatus.textContent = 'Set your Formspree endpoint in index.html to receive messages.';
+        return;
+      }
+      formStatus.style.color = 'var(--text-dim)';
+      formStatus.textContent = 'Sending…';
+      try {
+        const res = await fetch(contactForm.action, {
+          method: 'POST',
+          body: new FormData(contactForm),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          formStatus.style.color = 'var(--brass)';
+          formStatus.textContent = "Thanks! Your message has been sent.";
+          contactForm.reset();
+        } else {
+          formStatus.style.color = 'var(--text-dim)';
+          formStatus.textContent = 'Something went wrong. Please try again.';
+        }
+      } catch {
+        formStatus.style.color = 'var(--text-dim)';
+        formStatus.textContent = 'Network error. Please try again.';
       }
     });
   }
