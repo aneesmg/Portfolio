@@ -405,6 +405,15 @@
   .channel .ch-value{font-size:14px; color:var(--text); word-break:break-word;}
   .channel .ch-value.mono{font-family:var(--ff-mono); font-size:13px;}
 
+  .toast{
+    position:fixed; left:50%; bottom:32px; transform:translate(-50%,20px);
+    background:var(--panel); color:var(--text); border:1px solid var(--border);
+    padding:12px 20px; border-radius:10px; font-family:var(--ff-mono); font-size:13px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.35); opacity:0; pointer-events:none;
+    transition:opacity 0.25s ease, transform 0.25s ease; z-index:999;
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0);}
+
   footer{padding:34px 0;}
   .footer-inner{
     display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
@@ -907,7 +916,7 @@
       </div>
 
       <div class="channels">
-        <a class="channel" href="mailto:aneesmg431@gmail.com">
+        <a class="channel" id="emailChannel" href="mailto:aneesmg431@gmail.com">
           <svg viewBox="0 0 24 24"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13Zm2.2.5 7.8 6.1L19.8 6H4.2ZM20 8.1l-7.4 5.8a1 1 0 0 1-1.2 0L4 8.1V18h16V8.1Z"/></svg>
           <span class="ch-label">Email</span>
           <span class="ch-value mono">aneesmg431@gmail.com</span>
@@ -961,6 +970,29 @@
     });
   }, { threshold: 0.15 });
   revealEls.forEach(el => io.observe(el));
+
+  // email channel: open mail client (if configured) and copy address as fallback
+  const emailChannel = document.getElementById('emailChannel');
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  document.body.appendChild(toast);
+  let toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+  if (emailChannel) {
+    const email = emailChannel.getAttribute('href').replace('mailto:', '');
+    emailChannel.addEventListener('click', () => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email)
+          .then(() => showToast('Email copied: ' + email))
+          .catch(() => {});
+      }
+    });
+  }
 </script>
 
 </body>
